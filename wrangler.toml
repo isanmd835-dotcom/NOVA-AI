@@ -1,0 +1,7 @@
+name = "nova-ai-backend"
+main = "worker.js"
+compatibility_date = "2026-11-29"
+
+# API key সরাসরি এখানে লিখবে না।
+# Cloudflare Dashboard > Workers > Settings > Variables and Secrets
+# থেকে GEMINI_API_KEY নামে Secret যোগ করবে।
