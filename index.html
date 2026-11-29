@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090d18">
+  <meta name="description" content="NOVA AI - Personal AI Assistant">
+  <title>NOVA AI</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="brand-mark">N</div><div><b>NOVA AI</b><small>Personal Assistant</small></div></div>
+      <button class="new-chat" id="newChat">＋ নতুন চ্যাট</button>
+      <div class="side-label">WORKSPACE</div>
+      <button class="side-link active" data-view="chat">◈ <span>AI Assistant</span></button>
+      <button class="side-link" data-view="agent">✧ <span>Autonomous Agent</span></button>
+      <button class="side-link" data-view="tasks">▤ <span>আমার কাজ</span></button>
+      <button class="side-link" data-view="history">◷ <span>চ্যাট ইতিহাস</span></button>
+      <div class="side-bottom">
+        <button class="side-link" data-view="settings">⚙ <span>সেটিংস</span></button>
+        <p class="sidebar-note">NOVA AI · Preview build</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn mobile-menu" id="menuBtn" aria-label="Menu">☰</button>
+        <div><div class="top-title" id="pageTitle">AI Assistant</div><div class="status"><i></i> প্রস্তুত</div></div>
+        <button class="icon-btn" id="themeBtn" title="থিম পরিবর্তন">◐</button>
+      </header>
+
+      <section class="view active" id="chatView">
+        <div class="welcome" id="welcome">
+          <div class="orb">✦</div>
+          <p class="eyebrow">YOUR PERSONAL AI</p>
+          <h1>কীভাবে সাহায্য করতে পারি?</h1>
+          <p class="muted">বাংলায় লিখে বা ভয়েসে নির্দেশ দাও। NOVA তোমাকে সাহায্য করবে।</p>
+          <div class="suggestions">
+            <button class="suggestion" data-prompt="আমার আজকের পড়াশোনার একটি সময়সূচি তৈরি করো।">📚 পড়াশোনার রুটিন</button>
+            <button class="suggestion" data-prompt="একটি ওয়েবসাইট তৈরির পরিকল্পনা করে দাও।">💻 ওয়েবসাইট পরিকল্পনা</button>
+            <button class="suggestion" data-prompt="এক মিনিটের মোটিভেশনাল ভিডিওর স্ক্রিপ্ট লেখো।">🎬 ভিডিও স্ক্রিপ্ট</button>
+            <button class="suggestion" data-prompt="আমাকে একটি নতুন বিষয় ধাপে ধাপে শেখাও।">✧ নতুন কিছু শেখা</button>
+          </div>
+        </div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+        <div class="composer-wrap">
+          <div class="composer">
+            <textarea id="promptInput" rows="1" placeholder="NOVA-কে কিছু জিজ্ঞেস করো..." aria-label="Message"></textarea>
+            <div class="composer-actions">
+              <button class="tool-btn" id="voiceBtn" title="ভয়েস ইনপুট">🎙</button>
+              <span class="composer-hint">Enter পাঠাবে · Shift+Enter নতুন লাইন</span>
+              <button class="send-btn" id="sendBtn" aria-label="Send">➤</button>
+            </div>
+          </div>
+          <p class="disclaimer">NOVA AI ভুল করতে পারে। গুরুত্বপূর্ণ তথ্য যাচাই করে নাও।</p>
+        </div>
+      </section>
+
+      <section class="view" id="agentView">
+        <div class="panel-page">
+          <div class="page-icon">✧</div><p class="eyebrow">AUTONOMOUS WORKSPACE</p>
+          <h1>Universal Agent Mode</h1>
+          <p class="muted">একটি লক্ষ্য দাও। NOVA সেটিকে ধাপে ভাগ করে পরিকল্পনা, অগ্রগতি ও ফলাফল দেখাবে।</p>
+          <div class="agent-warning">এই সংস্করণে Agent পরিকল্পনা ও AI-ভিত্তিক কাজ করতে পারে। Android-এর অন্য অ্যাপ নিজে থেকে নিয়ন্ত্রণ করতে পারে না।</div>
+          <label class="field-label" for="agentGoal">তোমার কাজের নির্দেশ</label>
+          <textarea id="agentGoal" class="large-input" rows="4" placeholder="যেমন: আমার জন্য একটি ব্যক্তিগত পোর্টফোলিও ওয়েবসাইটের পরিকল্পনা ও প্রয়োজনীয় কোড তৈরি করো।"></textarea>
+          <div class="row-actions"><button class="primary-btn" id="runAgent">✧ Agent চালু করো</button><button class="secondary-btn" id="clearAgent">মুছে ফেলো</button></div>
+          <div id="agentResult" class="agent-result hidden"></div>
+        </div>
+      </section>
+
+      <section class="view" id="tasksView">
+        <div class="panel-page">
+          <p class="eyebrow">TASK MANAGER</p><h1>আমার কাজ</h1>
+          <p class="muted">Agent-এর তৈরি করা কাজের তালিকা এখানে রাখতে পারবে।</p>
+          <div class="task-add"><input id="taskInput" placeholder="নতুন কাজ লিখো..."><button class="primary-btn" id="addTask">যোগ করো</button></div>
+          <div id="taskList" class="task-list"></div>
+        </div>
+      </section>
+
+      <section class="view" id="historyView">
+        <div class="panel-page"><p class="eyebrow">YOUR CONVERSATIONS</p><h1>চ্যাট ইতিহাস</h1><div id="historyList" class="history-list"></div></div>
+      </section>
+
+      <section class="view" id="settingsView">
+        <div class="panel-page"><p class="eyebrow">PREFERENCES</p><h1>সেটিংস</h1>
+          <div class="setting-card"><div><b>Backend URL</b><p class="muted">Cloudflare Worker-এর ঠিকানা</p></div><input id="backendUrl" placeholder="https://your-worker.workers.dev"></div>
+          <div class="setting-card"><div><b>উত্তরের ভাষা</b><p class="muted">NOVA কোন ভাষায় উত্তর দেবে</p></div><select id="language"><option value="বাংলা">বাংলা</option><option value="English">English</option><option value="যে ভাষায় প্রশ্ন">প্রশ্নের ভাষা</option></select></div>
+          <div class="setting-card"><div><b>চ্যাট ডেটা</b><p class="muted">এই ডিভাইসে সংরক্ষিত কথোপকথন মুছবে</p></div><button class="danger-btn" id="clearHistory">সব মুছুন</button></div>
+          <p class="muted small">API key এখানে লিখবে না। API key শুধু Backend-এর Secret হিসেবে সেট করতে হবে।</p>
+          <button class="primary-btn" id="saveSettings">সেটিংস সংরক্ষণ</button><span id="settingsSaved" class="saved-msg"></span>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
